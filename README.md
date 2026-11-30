@@ -80,6 +80,17 @@ Current steps for every client, with fixes for common errors: [auditae.app/docs/
 
 **First prompt to try:** `What's my AuditAE balance and what can you do?`
 
+## Claude skill: seo-data-review
+
+[`skills/seo-data-review`](skills/seo-data-review) is a free [Claude skill](https://code.claude.com/docs/en/skills) that makes Claude review a site from its measured data in a fixed order: what is already on record, a ranked list of search opportunities, a check of the live results page or the page itself for the top items, then at most five changes with the evidence for each and the date the result can be read. It states no number a tool did not return, and it says the price of a paid call before making it.
+
+Connect the server first (above), then:
+
+- **Claude Code:** copy the `seo-data-review` folder into `~/.claude/skills/` (or a project's `.claude/skills/`). Ask "what should I work on for SEO on yoursite.com?" or type `/seo-data-review`.
+- **Claude apps:** turn on code execution under Settings → Capabilities, zip the `seo-data-review` folder, and upload it under Customize → Skills.
+
+The skill is a text file. Read it before you install it, and change it to suit how you work.
+
 ## Running many sites
 
 One workspace holds every site you add, and adding a site is free. You sign in with Google once, and each site is linked to its matching Search Console property. Every site tool takes a `site_id` or a `domain`, so one prompt can run the same check across all of them:
