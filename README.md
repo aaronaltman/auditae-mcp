@@ -7,6 +7,7 @@ A hosted [Model Context Protocol](https://modelcontextprotocol.io) server for SE
 - **Pricing:** pay per call from a prepaid balance. No subscription, no per-site or per-seat fee. The first audit is free and a new account needs no card.
 - **Website:** [auditae.app/seo-mcp](https://auditae.app/seo-mcp) · **Docs:** [auditae.app/docs/mcp](https://auditae.app/docs/mcp)
 - **MCP registry:** `app.auditae/mcp`
+- **Glama:** [![AuditAE MCP connector](https://glama.ai/mcp/connectors/app.auditae/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/app.auditae/mcp)
 
 This repository holds the setup instructions and the tool list. The server is hosted, so there is nothing to install or run.
 
