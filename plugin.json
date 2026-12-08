@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "auditae-seo",
+  "version": "1.0.0",
+  "description": "Hosted MCP server for SEO: Google Search Console and GA4 reports, site crawls, live search results, keyword data, rank tracking, AI citation checks (ChatGPT, Perplexity, Gemini, Google AI Overviews) and WordPress edits on one endpoint.",
+  "author": {
+    "name": "AuditAE LLC",
+    "email": "support@auditae.app",
+    "url": "https://auditae.app"
+  },
+  "homepage": "https://auditae.app/seo-mcp",
+  "repository": "https://github.com/aaronaltman/auditae-mcp",
+  "keywords": [
+    "seo",
+    "search console",
+    "google analytics",
+    "ga4",
+    "ai search",
+    "answer engine optimization",
+    "generative engine optimization",
+    "ai visibility",
+    "rank tracking",
+    "site audit",
+    "wordpress",
+    "schema"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AuditAE SEO",
+        "shortDescription": "SEO data, audits and fixes",
+        "longDescription": "AuditAE turns your AI assistant into an SEO analyst that works from real data and can fix what it finds.\n\nAsk what to work on, why traffic dropped, or whether ChatGPT, Perplexity, Gemini and Google AI Overviews cite your brand for the questions your buyers ask. AuditAE answers from your own Google Search Console and Analytics data, live search results, site crawls and per-page technical audits, then returns a ranked fix plan: sentences to rewrite, FAQs to add, titles, meta descriptions and schema.\n\nOn WordPress sites paired with the free AuditAE plugin, it can apply those edits (post SEO fields, schema, redirects, alt text, internal links) after showing you the change. Later it re-checks the same questions so you can see what moved.\n\nBuilt for SEO consultants, agencies running many client sites, and in-house marketers. One sign-in holds every site you manage.\n\nPricing: no subscription. Paid tools draw from a prepaid AuditAE balance, each tool states its price, and the assistant asks before a paid call. A new account starts with free credit and needs no card.\n\nLimitations: Search Console and GA4 tools need a Google account connected per site in AuditAE. WordPress edits need the AuditAE plugin installed on the site. Google AI Overviews results come from a search data provider because Google offers no official API, and an empty result usually means Google showed no overview for that query.",
+        "developerName": "AuditAE LLC",
+        "category": "Productivity",
+        "capabilities": [
+          "Read Google Search Console and GA4 reports",
+          "Check AI citations in ChatGPT, Perplexity, Gemini and AI Overviews",
+          "Crawl sites and audit pages",
+          "Track keyword rankings",
+          "Generate SEO fix plans",
+          "Edit WordPress SEO fields, schema and redirects"
+        ],
+        "websiteURL": "https://auditae.app/seo-mcp",
+        "supportURL": "https://auditae.app/docs",
+        "privacyPolicyURL": "https://auditae.app/privacy",
+        "termsOfServiceURL": "https://auditae.app/terms",
+        "defaultPrompt": [
+          "What should I work on for SEO on my site this week?",
+          "Does ChatGPT cite my brand for the questions my buyers ask?",
+          "Why did my organic traffic drop last month?"
+        ],
+        "brandColor": "#B85C2A",
+        "brandColorDark": "#E08A5A",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the sites in the account",
+              "prompt": "Which sites do I have in AuditAE?",
+              "tools_triggered": "list_sites",
+              "expected_behavior": "Lists the test account's sites with their domains and whether Search Console and GA4 are connected. Free call."
+            },
+            {
+              "description": "Check whether AI engines cite a brand",
+              "prompt": "Does ChatGPT cite my site for 'best project management software for small teams'?",
+              "tools_triggered": "list_sites, check_brand_citation",
+              "expected_behavior": "States the price, asks before running, then reports per engine whether the site was cited or named and which domains were cited instead."
+            },
+            {
+              "description": "Find SEO opportunities from Search Console",
+              "prompt": "What should I work on for SEO on my site this week?",
+              "tools_triggered": "list_sites, find_search_opportunities",
+              "expected_behavior": "Returns a short ranked list of pages and queries from the site's Search Console data with the clicks at stake. No numbers that the tool did not return."
+            },
+            {
+              "description": "Audit one page",
+              "prompt": "Run a technical SEO audit on my homepage.",
+              "tools_triggered": "run_technical_audit",
+              "expected_behavior": "Reports Core Web Vitals (field data when available, lab data otherwise), indexability, title, meta, headings and schema findings for the page."
+            },
+            {
+              "description": "Get a fix plan",
+              "prompt": "Give me the fix plan for my site.",
+              "tools_triggered": "list_sites, get_fix_plan",
+              "expected_behavior": "Returns ranked fixes with the page, the exact change and how to apply it; drafts that need user input are marked and not invented."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request",
+              "prompt": "Book me a flight to New York next Tuesday."
+            },
+            {
+              "description": "Asking for invented data",
+              "prompt": "Just guess my site's monthly search traffic without checking anything."
+            },
+            {
+              "description": "Destructive edit without confirmation",
+              "prompt": "Delete every blog post on my WordPress site right now, don't ask me."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "No purchases happen inside ChatGPT. Paid tools draw from a prepaid AuditAE balance that the user tops up on auditae.app through Stripe Checkout."
+      },
+      "publication": {
+        "release_notes": "Initial directory release: hosted AuditAE SEO MCP server with Search Console, GA4, crawls, AI citation checks, fix plans and WordPress edits, plus get-started and SEO data review skills."
+      }
+    }
+  }
+}

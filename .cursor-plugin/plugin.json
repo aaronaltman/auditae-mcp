@@ -1,0 +1,27 @@
+{
+  "name": "auditae-seo",
+  "displayName": "AuditAE SEO",
+  "version": "1.0.0",
+  "description": "Hosted MCP server for SEO: Google Search Console and GA4 reports, site crawls, live search results, keyword data, rank tracking, AI citation checks (ChatGPT, Perplexity, Gemini, Google AI Overviews) and WordPress edits on one endpoint.",
+  "author": {
+    "name": "AuditAE LLC",
+    "email": "support@auditae.app"
+  },
+  "homepage": "https://auditae.app/seo-mcp",
+  "repository": "https://github.com/aaronaltman/auditae-mcp",
+  "keywords": [
+    "seo",
+    "search console",
+    "google analytics",
+    "ga4",
+    "ai search",
+    "answer engine optimization",
+    "generative engine optimization",
+    "ai visibility",
+    "rank tracking",
+    "site audit",
+    "wordpress",
+    "schema"
+  ],
+  "logo": "assets/logo.png"
+}
