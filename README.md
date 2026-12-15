@@ -60,6 +60,42 @@ tool_timeout_sec = 300
 }
 ```
 
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/aaronaltman/auditae-mcp
+```
+
+Gemini CLI opens a browser to sign in the first time a tool runs. Or add it by hand to `~/.gemini/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "auditae": {
+      "httpUrl": "https://auditae.app/api/mcp",
+      "timeout": 300000
+    }
+  }
+}
+```
+
+### Cline
+
+Add AuditAE from the MCP Marketplace, or paste this into `cline_mcp_settings.json` with an API key from the AuditAE dashboard ([llms-install.md](llms-install.md) has the steps Cline follows):
+
+```json
+{
+  "mcpServers": {
+    "auditae": {
+      "type": "streamableHttp",
+      "url": "https://auditae.app/api/mcp",
+      "headers": { "Authorization": "Bearer ae_live_…" },
+      "timeout": 300
+    }
+  }
+}
+```
+
 ### Cursor and other clients that take a key
 
 Create an API key in the AuditAE dashboard, then:
