@@ -1,0 +1,12 @@
+{
+  "name": "auditae",
+  "version": "0.1.1",
+  "description": "Hosted SEO MCP: Search Console and GA4 reports, site crawls, rank tracking, AI citation checks (ChatGPT, Perplexity, Gemini, AI Overviews) and WordPress fixes.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "auditae": {
+      "httpUrl": "https://auditae.app/api/mcp",
+      "timeout": 300000
+    }
+  }
+}
