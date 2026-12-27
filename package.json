@@ -1,0 +1,48 @@
+{
+  "name": "@auditae/mcp",
+  "mcpName": "app.auditae/mcp",
+  "version": "0.1.2",
+  "description": "Stdio bridge to the AuditAE hosted SEO MCP server: Search Console and GA4, site crawls, rank tracking, AI citation checks (ChatGPT, Perplexity, Gemini, AI Overviews) and WordPress fixes, from any MCP client.",
+  "type": "module",
+  "bin": {
+    "auditae-mcp": "bin/auditae-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "seo",
+    "google-search-console",
+    "google-analytics",
+    "ga4",
+    "rank-tracking",
+    "ai-seo",
+    "generative-engine-optimization",
+    "wordpress",
+    "claude",
+    "cursor",
+    "codex"
+  ],
+  "license": "MIT",
+  "homepage": "https://auditae.app/seo-mcp",
+  "bugs": {
+    "url": "mailto:support@auditae.app"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaronaltman/auditae-mcp.git"
+  }
+}
