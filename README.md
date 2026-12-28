@@ -9,7 +9,7 @@ A hosted [Model Context Protocol](https://modelcontextprotocol.io) server for SE
 - **MCP registry:** `app.auditae/mcp`
 - **Glama:** [![AuditAE MCP connector](https://glama.ai/mcp/connectors/app.auditae/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/app.auditae/mcp)
 
-This repository holds the setup instructions and the tool list. The server is hosted, so there is nothing to install or run.
+The server is hosted, so clients that take a URL need nothing installed. For clients that only run local (stdio) servers, this repository also holds a small MIT-licensed bridge, published on npm as [`@auditae/mcp`](https://www.npmjs.com/package/@auditae/mcp): it forwards every message to the hosted endpoint, so it never goes stale when tools change.
 
 ## Connect
 
@@ -95,6 +95,24 @@ Add AuditAE from the MCP Marketplace, or paste this into `cline_mcp_settings.jso
   }
 }
 ```
+
+### Any stdio client (Claude Desktop config, Windsurf, Zed, and others)
+
+Create an API key at [auditae.app/dashboard/keys](https://auditae.app/dashboard/keys), then:
+
+```json
+{
+  "mcpServers": {
+    "auditae": {
+      "command": "npx",
+      "args": ["-y", "@auditae/mcp"],
+      "env": { "AUDITAE_API_KEY": "ae_live_…" }
+    }
+  }
+}
+```
+
+Or with Docker: `docker build -t auditae-mcp .` then `docker run -i --rm -e AUDITAE_API_KEY=ae_live_… auditae-mcp`.
 
 ### Cursor and other clients that take a key
 
