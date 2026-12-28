@@ -1,15 +1,16 @@
 {
   "name": "@auditae/mcp",
   "mcpName": "app.auditae/mcp",
-  "version": "0.1.2",
-  "description": "Stdio bridge to the AuditAE hosted SEO MCP server: Search Console and GA4, site crawls, rank tracking, AI citation checks (ChatGPT, Perplexity, Gemini, AI Overviews) and WordPress fixes, from any MCP client.",
+  "version": "0.2.0",
+  "description": "SEO MCP server: free local schema.org validator and generator, AI crawler robots.txt check and llms.txt validator, plus AuditAE's hosted Search Console, GA4, crawl, rank tracking and AI citation tools with an API key.",
   "type": "module",
   "bin": {
-    "auditae-mcp": "bin/auditae-mcp.mjs"
+    "auditae-mcp": "dist/auditae-mcp.js"
   },
   "files": [
-    "bin",
-    "README.md"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=18"
@@ -18,7 +19,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.3"
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
   },
   "keywords": [
     "mcp",
@@ -34,7 +36,12 @@
     "wordpress",
     "claude",
     "cursor",
-    "codex"
+    "codex",
+    "schema-org",
+    "json-ld",
+    "robots-txt",
+    "llms-txt",
+    "ai-crawlers"
   ],
   "license": "MIT",
   "homepage": "https://auditae.app/seo-mcp",
@@ -44,5 +51,15 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aaronaltman/auditae-mcp.git"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node18 --packages=external --banner:js=\"#!/usr/bin/env node\" --outfile=dist/auditae-mcp.js",
+    "typecheck": "tsc --noEmit -p .",
+    "prepublishOnly": "npm run typecheck && npm run build"
   }
 }

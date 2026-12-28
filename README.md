@@ -9,7 +9,10 @@ A hosted [Model Context Protocol](https://modelcontextprotocol.io) server for SE
 - **MCP registry:** `app.auditae/mcp`
 - **Glama:** [![AuditAE MCP connector](https://glama.ai/mcp/connectors/app.auditae/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/app.auditae/mcp)
 
-The server is hosted, so clients that take a URL need nothing installed. For clients that only run local (stdio) servers, this repository also holds a small MIT-licensed bridge, published on npm as [`@auditae/mcp`](https://www.npmjs.com/package/@auditae/mcp): it forwards every message to the hosted endpoint, so it never goes stale when tools change.
+Clients that take a URL need nothing installed. This repository also holds an MIT-licensed local server, published on npm as [`@auditae/mcp`](https://www.npmjs.com/package/@auditae/mcp), for clients that run stdio servers. It works with no account:
+
+- **Four free local tools**, run on your machine: `validate_schema` and `generate_schema` (schema.org JSON-LD), `check_ai_crawlers` (which AI crawlers a site's robots.txt lets in, with paste-ready fixes) and `check_llms_txt` (llms.txt format, serving and robots.txt checks). The code in [`src/lib`](src/lib) is the same validator, generator and parsers the hosted server runs.
+- **The hosted tools too**, when you set `AUDITAE_API_KEY`: the local server lists them and forwards those calls to `https://auditae.app/api/mcp`.
 
 ## Connect
 
@@ -98,8 +101,6 @@ Add AuditAE from the MCP Marketplace, or paste this into `cline_mcp_settings.jso
 
 ### Any stdio client (Claude Desktop config, Windsurf, Zed, and others)
 
-Create an API key at [auditae.app/dashboard/keys](https://auditae.app/dashboard/keys), then:
-
 ```json
 {
   "mcpServers": {
@@ -112,7 +113,9 @@ Create an API key at [auditae.app/dashboard/keys](https://auditae.app/dashboard/
 }
 ```
 
-Or with Docker: `docker build -t auditae-mcp .` then `docker run -i --rm -e AUDITAE_API_KEY=ae_live_… auditae-mcp`.
+Leave out `env` to run only the four local tools, with no account. With a key from [auditae.app/dashboard/keys](https://auditae.app/dashboard/keys), the hosted tools are listed as well.
+
+From source: `npm install && npm run build`, then point your client at `node dist/auditae-mcp.js`. With Docker: `docker build -t auditae-mcp .` then `docker run -i --rm auditae-mcp` (add `-e AUDITAE_API_KEY=ae_live_…` for the hosted tools).
 
 ### Cursor and other clients that take a key
 
